@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLEZAR — 15-Second Stack & Efficiency Audit</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: #111520;
+      --border: #1e2536;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 16px; }
+    .container { width: 100%; max-width: 520px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .brand { font-weight: 800; letter-spacing: 0.12em; font-size: 0.95rem; color: #fff; text-decoration: none; }
+    .badge { font-size: 0.72rem; background: rgba(59, 130, 246, 0.15); color: #60a5fa; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(59, 130, 246, 0.3); }
+    h1 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 10px; font-weight: 700; }
+    p.sub { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; color: #e5e7eb; }
+    select, input[type="range"] { width: 100%; margin-bottom: 18px; }
+    select { background: #090b10; color: #fff; border: 1px solid var(--border); padding: 12px; border-radius: 10px; font-size: 0.95rem; }
+    .range-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-top: -12px; margin-bottom: 18px; }
+    button.primary { width: 100%; background: var(--accent); color: #fff; border: none; padding: 15px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+    button.primary:hover { background: var(--accent-hover); }
+    .result-box { display: none; border-color: rgba(16, 185, 129, 0.4); }
+    .metric { font-size: 2rem; font-weight: 800; color: var(--green); margin: 8px 0; }
+    .cta-btn { display: block; text-align: center; text-decoration: none; background: var(--green); color: #052e16; font-weight: 800; padding: 15px; border-radius: 10px; margin-top: 16px; font-size: 1rem; }
+    footer { margin-top: 32px; font-size: 0.75rem; color: var(--muted); text-align: center; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="/" class="brand">SLEZAR</a>
+      <span class="badge">DIAGNOSTIC ENGINE v1.0</span>
+    </header>
+
+    <h1>Calculate Your Hidden Tool & Workflow Leakage</h1>
+    <p class="sub">Answer 3 quick inputs to benchmark your current software spend and manual admin hours against automated alternatives.</p>
+
+    <div class="card" id="form-card">
+      <label for="role">1. Primary Operating Profile</label>
+      <select id="role">
+        <option value="solo">Solo Creator / Freelancer</option>
+        <option value="agency">Small Team / Agency (2–10 people)</option>
+        <option value="ecom">E-Commerce / Digital Product Operator</option>
+      </select>
+
+      <label for="tools">2. Active Monthly Software Subscriptions: <span id="tools-val" style="color:#60a5fa;">4 tools</span></label>
+      <input type="range" id="tools" min="1" max="15" value="4" oninput="document.getElementById('tools-val').textContent = this.value + ' tools'" />
+      <div class="range-row"><span>1 tool</span><span>15+ tools</span></div>
+
+      <label for="hours">3. Manual Admin / Repetitive Hours Per Week: <span id="hours-val" style="color:#60a5fa;">6 hrs/wk</span></label>
+      <input type="range" id="hours" min="1" max="25" value="6" oninput="document.getElementById('hours-val').textContent = this.value + ' hrs/wk'" />
+      <div class="range-row"><span>1 hr/wk</span><span>25 hrs/wk</span></div>
+
+      <button class="primary" onclick="runAudit()">Run 15-Second Diagnostic →</button>
+    </div>
+
+    <div class="card result-box" id="result-card">
+      <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:#60a5fa; font-weight:700;">Estimated Annual Recoverable Value</div>
+      <div class="metric" id="savings-output">$4,820 / yr</div>
+      <p id="rec-text" style="color:#d1d5db; font-size:0.93rem; line-height:1.55;"></p>
+      <a id="partner-cta" href="https://slezar.com" target="_blank" rel="nofollow sponsored" class="cta-btn">View Top-Matched All-in-One Platform →</a>
+      <div style="font-size:0.74rem; color:var(--muted); margin-top:10px; text-align:center;">Attribution ID: <span id="utm-display">direct</span></div>
+    </div>
+
+    <footer>
+      © SLEZAR, LLC • Van Buren, Arkansas<br />
+      Disclosure: SLEZAR operates independent diagnostic tools and may receive partner compensation when you sign up through featured links.
+    </footer>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get("utm_source") || "direct";
+    const utmContent = params.get("utm_content") || "organic";
+    const attributionTag = `${utmSource}_${utmContent}`;
+    document.getElementById("utm-display").textContent = attributionTag;
+
+    // Replace these placeholder URLs with your approved PartnerStack / Impact / ClickBank affiliate links tomorrow morning
+    const PARTNER_LINKS = {
+      solo: "https://slezar.com",
+      agency: "https://slezar.com",
+      ecom: "https://slezar.com"
+    };
+
+    function runAudit() {
+      const role = document.getElementById("role").value;
+      const tools = parseInt(document.getElementById("tools").value, 10);
+      const hours = parseInt(document.getElementById("hours").value, 10);
+
+      const annualSubWaste = Math.round(tools * 24 * 12 * 0.45);
+      const annualTimeValue = Math.round(hours * 0.6 * 35 * 50);
+      const totalRecoverable = annualSubWaste + annualTimeValue;
+
+      document.getElementById("savings-output").textContent = "$" + totalRecoverable.toLocaleString() + " / yr";
+
+      const descriptions = {
+        solo: `Consolidating ${tools} overlapping apps and automating ${hours} hrs/wk of manual tracking eliminates duplicate subscription fees and frees up ~${Math.round(hours * 0.6)} hours every week.`,
+        agency: `Centralizing ${tools} disconnected team tools into one unified workspace cuts seat-licensing bloat by ~45% and recovers ${Math.round(hours * 0.6)} billable hours per week.`,
+        ecom: `Automating repetitive order/content workflows across ${tools} tools reduces monthly SaaS overhead and saves ~${Math.round(hours * 0.6)} operational hours weekly.`
+      };
+
+      document.getElementById("rec-text").textContent = descriptions[role];
+
+      const baseUrl = new URL(PARTNER_LINKS[role]);
+      baseUrl.searchParams.set("subid", attributionTag);
+      document.getElementById("partner-cta").href = baseUrl.toString();
+
+      document.getElementById("result-card").style.display = "block";
+      document.getElementById("result-card").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
