@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SLEZAR — 15-Second Stack & Efficiency Audit</title>
+  <title>SLEZAR — 15-Second Stack &amp; Efficiency Audit</title>
   <style>
     :root {
       --bg: #090b10;
@@ -43,7 +43,7 @@
       <span class="badge">DIAGNOSTIC ENGINE v1.0</span>
     </header>
 
-    <h1>Calculate Your Hidden Tool & Workflow Leakage</h1>
+    <h1>Calculate Your Hidden Tool &amp; Workflow Leakage</h1>
     <p class="sub">Answer 3 quick inputs to benchmark your current software spend and manual admin hours against automated alternatives.</p>
 
     <div class="card" id="form-card">
@@ -69,12 +69,12 @@
       <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:#60a5fa; font-weight:700;">Estimated Annual Recoverable Value</div>
       <div class="metric" id="savings-output">$4,820 / yr</div>
       <p id="rec-text" style="color:#d1d5db; font-size:0.93rem; line-height:1.55;"></p>
-      <a id="partner-cta" href="https://slezar.com" target="_blank" rel="nofollow sponsored" class="cta-btn">View Top-Matched All-in-One Platform →</a>
+      <a id="partner-cta" href="#" target="_blank" rel="nofollow sponsored" class="cta-btn">View Top-Matched AI Creation Platform →</a>
       <div style="font-size:0.74rem; color:var(--muted); margin-top:10px; text-align:center;">Attribution ID: <span id="utm-display">direct</span></div>
     </div>
 
     <footer>
-      © SLEZAR, LLC • Van Buren, Arkansas<br />
+      &copy; SLEZAR, LLC &bull; Van Buren, Arkansas<br />
       Disclosure: SLEZAR operates independent diagnostic tools and may receive partner compensation when you sign up through featured links.
     </footer>
   </div>
@@ -83,14 +83,14 @@
     const params = new URLSearchParams(window.location.search);
     const utmSource = params.get("utm_source") || "direct";
     const utmContent = params.get("utm_content") || "organic";
-    const attributionTag = `${utmSource}_${utmContent}`;
+    const attributionTag = `${utmSource}_${utmContent}`.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 24);
     document.getElementById("utm-display").textContent = attributionTag;
 
-    // Replace these placeholder URLs with your approved PartnerStack / Impact / ClickBank affiliate links tomorrow morning
+    // Paste your ClickBank Encrypted HopLink in all 3 slots below
     const PARTNER_LINKS = {
-      solo: "https://slezar.com",
-      agency: "https://slezar.com",
-      ecom: "https://slezar.com"
+      solo: "https://2106ar-558xmct59qf13qc26ru.hop.clickbank.net/?&traffic_source=social",
+      agency: "https://2106ar-558xmct59qf13qc26ru.hop.clickbank.net/?&traffic_source=social",
+      ecom: "https://2106ar-558xmct59qf13qc26ru.hop.clickbank.net/?&traffic_source=social"
     };
 
     function runAudit() {
@@ -105,15 +105,15 @@
       document.getElementById("savings-output").textContent = "$" + totalRecoverable.toLocaleString() + " / yr";
 
       const descriptions = {
-        solo: `Consolidating ${tools} overlapping apps and automating ${hours} hrs/wk of manual tracking eliminates duplicate subscription fees and frees up ~${Math.round(hours * 0.6)} hours every week.`,
-        agency: `Centralizing ${tools} disconnected team tools into one unified workspace cuts seat-licensing bloat by ~45% and recovers ${Math.round(hours * 0.6)} billable hours per week.`,
-        ecom: `Automating repetitive order/content workflows across ${tools} tools reduces monthly SaaS overhead and saves ~${Math.round(hours * 0.6)} operational hours weekly.`
+        solo: `Consolidating ${tools} overlapping apps and automating ${hours} hrs/wk of manual video/content production eliminates duplicate subscription fees and frees up ~${Math.round(hours * 0.6)} hours every week.`,
+        agency: `Centralizing ${tools} disconnected client tools into one AI-automated workflow cuts licensing bloat by ~45% and recovers ${Math.round(hours * 0.6)} billable hours per week.`,
+        ecom: `Automating repetitive video ad and product content workflows across ${tools} tools reduces monthly SaaS overhead and saves ~${Math.round(hours * 0.6)} operational hours weekly.`
       };
 
       document.getElementById("rec-text").textContent = descriptions[role];
 
       const baseUrl = new URL(PARTNER_LINKS[role]);
-      baseUrl.searchParams.set("subid", attributionTag);
+      baseUrl.searchParams.set("tid", attributionTag);
       document.getElementById("partner-cta").href = baseUrl.toString();
 
       document.getElementById("result-card").style.display = "block";
